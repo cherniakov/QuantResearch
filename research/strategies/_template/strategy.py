@@ -1,6 +1,13 @@
+import logging
+from datetime import datetime
+
 import backtrader as bt
 
-from signals import Signal, SMACrossSignal
+from research.strategies._template.signals import Signal, SMACrossSignal
+
+
+logger = logging.getLogger("Strategy-SMACrossSignal")  # Будем вести лог
+trade_logger = logging.getLogger("Trades")
 
 
 class ResearchStrategy(bt.Strategy):
@@ -30,6 +37,11 @@ class ResearchStrategy(bt.Strategy):
             slow_period=self.p.slow_period,
         )
 
+    def start(self):
+        """Записывает дату запуска бэктеста и название стратегии."""
+
+        logger.info(f"Запуска стратегии \n{'= = '*50}")
+
     def next(self):
         """
         Обрабатывает очередной бар исторических данных.
@@ -43,7 +55,7 @@ class ResearchStrategy(bt.Strategy):
 
         Размер покупки определяется настроенным Backtrader Sizer.
         """
-            
+
         if self.order is not None:
             return
 
@@ -74,19 +86,20 @@ class ResearchStrategy(bt.Strategy):
         После завершения заявки освобождает ссылку self.order,
         позволяя стратегии отправлять новые заявки.
         """
-        
+
         if order.status in [order.Submitted, order.Accepted]:
             return
 
         if order.status == order.Completed:
             action = "BUY" if order.isbuy() else "SELL"
 
-            print(
-                f"{self.data.datetime.date(0)}: "
-                f"EXECUTED {action}, "
-                f"price={order.executed.price:.2f}, "
-                f"size={order.executed.size}"
-            )
+            trade_logger.info("%s: EXECUTED %s, price=%.2f, size=%s, commission=%.2f",
+                              self.data.datetime.date(0),
+                              action,
+                              order.executed.price,
+                              order.executed.size,
+                              order.executed.comm,
+                              )
 
         elif order.status in [
             order.Canceled,
@@ -94,10 +107,16 @@ class ResearchStrategy(bt.Strategy):
             order.Rejected,
             order.Expired,
         ]:
-            print(
-                f"{self.data.datetime.date(0)}: "
-                f"ORDER FAILED, status={order.getstatusname()}"
-            )
-            
+            trade_logger.warning(
+                "%s: ORDER FAILED, status=%s",
+                self.data.datetime.date(0),
+                order.getstatusname(),
+                )
+
         if not order.alive():
             self.order = None
+
+    def stop(self):
+        """Окончание запуска торговой системы"""
+
+        logger.info(f"Завершение стратегии\n {'= = '*50}")
