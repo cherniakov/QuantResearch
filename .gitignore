@@ -39,3 +39,8 @@ backtest_results/
 # Logs
 *.log
 logs/
+# Биржевые данные
+/external/Data/
+
+/Data/
+**/backtest_report.html

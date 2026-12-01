@@ -5,7 +5,25 @@ authors = [
     { name = "Aleksei Cherniakov", email = "aleksei.cherniakov@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "aiogram>=3.33.0",
+    "backtrader==1.9.78.123",
+    "discord-py>=2.7.1",
+    "finampy",
+    "finlabpy",
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "lightweight-charts>=2.1",
+    "matplotlib>=3.11.2",
+    "maxapi>=1.2.4",
+    "moexpy",
+    "mplfinance>=0.12.10b0",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+    "quantstats>=0.0.86",
+    "scipy>=1.18.1",
+    "yadisk>=3.4.1",
+]
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -13,4 +31,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["quant_research*"]
+include = ["quant_tools*"]
+
+[tool.uv.sources]
+finampy = { path = "external/FinamPy", editable = true }
+finlabpy = { path = "external/FinLabPy", editable = true }
+moexpy = { path = "external/MOEXPy", editable = true }
