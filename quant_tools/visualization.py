@@ -79,7 +79,6 @@ def plot_ohlcv(data: pd.DataFrame, config: dict[str, Any] | None = None) -> None
             width=int(level.get("width", 2)),
             style=level.get("style", "dashed"),
             text=level.get("text", ""),
-            text_position=level.get("text_position", "above"),
         )
 
     # Отметки конкретных свечей.
