@@ -84,6 +84,7 @@ def resample_ohlcv(df: pd.DataFrame, timeframe: str) -> pd.DataFrame:
     rules = {
         "D1": None,
         "W1": "W-FRI",
+        "W2": "2W-FRI",
         "M1": "ME",
     }
 
